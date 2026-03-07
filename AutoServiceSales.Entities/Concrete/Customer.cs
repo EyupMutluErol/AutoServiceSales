@@ -30,7 +30,7 @@ public class Customer:IEntity
     [StringLength(500,ErrorMessage = "Not alanı en fazla 500 karakter olabilir.")]
     [Display(Name = "Notlar")]
     public string Notes { get; set; }
-    public int CarId { get; set; }
+    public int? CarId { get; set; }
     public Car? Car { get; set; }
 
 

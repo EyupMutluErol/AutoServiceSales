@@ -1,3 +1,6 @@
+using AutoServiceSales.Data.Context;
+using Microsoft.EntityFrameworkCore;
+
 namespace AutoServiceSales.WebUI
 {
     public class Program
@@ -8,6 +11,8 @@ namespace AutoServiceSales.WebUI
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<AutoServiceDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var app = builder.Build();
 
